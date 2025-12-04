@@ -1,0 +1,26 @@
+/* ESTILOS FUTURISTAS PARA MENSAJES */
+.messages-container {
+    margin: 20px 0;
+}
+
+.alert {
+    padding: 15px 20px 15px 50px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-weight: bold;
+    position: relative;
+}
+
+.alert-error {
+    background: linear-gradient(135deg, rgba(255,0,60,0.1) 0%, rgba(198,40,40,0.2) 100%);
+    color: #ff003c;
+    border: 1px solid rgba(255,0,60,0.3);
+}
+
+.alert::before {
+    content: '⚠';
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}

@@ -1,0 +1,324 @@
+/* ESTILO FNAF - USUARIOS FORM */
+
+body {
+  font-family: 'Courier New', monospace;
+  background: #0a0a0a;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Fondo de imagen oscuro */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("../imagenes/background.jpg") no-repeat center center fixed;
+  background-size: cover;
+  opacity: 0.15;
+  filter: brightness(0.3) contrast(1.2);
+  z-index: -2;
+}
+
+/* Efecto de scanlines estilo cámara de seguridad */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Efecto de vignette oscuro */
+body > *:not(script) {
+  position: relative;
+}
+
+body > *:not(script)::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+  pointer-events: none;
+  z-index: 998;
+}
+
+/* Contenedor del formulario */
+.form-container {
+  background: linear-gradient(135deg, #16213e 0%, #0f1626 100%);
+  padding: 3rem 3.5rem;
+  border-radius: 20px;
+  box-shadow: 
+    0 0 50px rgba(230, 57, 70, 0.6),
+    inset 0 0 60px rgba(0, 0, 0, 0.7);
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  border: 3px solid #2a2a3e;
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+}
+
+/* Ruido estático animado */
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  animation: static 0.5s infinite;
+  z-index: 1;
+}
+
+/* Borde superior con glow rojo */
+.form-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #e63946;
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.9);
+  z-index: 2;
+}
+
+@keyframes static {
+  0% { opacity: 0.03; }
+  50% { opacity: 0.08; }
+  100% { opacity: 0.03; }
+}
+
+/* Título */
+.form-container h2 {
+  margin-bottom: 2rem;
+  color: #e63946;
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 
+    0 0 20px rgba(230, 57, 70, 0.9),
+    0 0 40px rgba(230, 57, 70, 0.6),
+    4px 4px 8px rgba(0, 0, 0, 0.9);
+  animation: flicker 4s infinite alternate;
+  position: relative;
+  z-index: 3;
+}
+
+@keyframes flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% {
+    opacity: 1;
+    text-shadow: 
+      0 0 20px rgba(230, 57, 70, 0.9),
+      0 0 40px rgba(230, 57, 70, 0.6),
+      4px 4px 8px rgba(0, 0, 0, 0.9);
+  }
+  20%, 24%, 55% {
+    opacity: 0.7;
+    text-shadow: none;
+  }
+}
+
+/* Formulario */
+.form-container form {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 3;
+}
+
+/* Inputs */
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"] {
+  padding: 14px 18px;
+  margin-bottom: 1.2rem;
+  border: 2px solid #2a2a3e;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: rgba(15, 22, 38, 0.8);
+  color: #a8dadc;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 
+    inset 0 0 20px rgba(0, 0, 0, 0.6),
+    0 0 10px rgba(230, 57, 70, 0.2);
+  text-transform: uppercase;
+}
+
+.form-container input[type="text"]:focus,
+.form-container input[type="email"]:focus,
+.form-container input[type="password"]:focus {
+  border-color: #e63946;
+  outline: none;
+  box-shadow: 
+    0 0 25px rgba(230, 57, 70, 0.6),
+    inset 0 0 20px rgba(0, 0, 0, 0.6);
+  background: rgba(22, 33, 62, 0.9);
+  color: #ffffff;
+}
+
+.form-container input::placeholder {
+  color: #4a5568;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+/* Botón */
+.form-container button {
+  padding: 14px 0;
+  background: linear-gradient(135deg, #e63946, #c8202f);
+  border: 2px solid #2a2a3e;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 0 25px rgba(230, 57, 70, 0.5),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de brillo deslizante */
+.form-container button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.form-container button:hover::before {
+  left: 100%;
+}
+
+.form-container button:hover {
+  background: linear-gradient(135deg, #ff4757, #e63946);
+  border-color: #e63946;
+  box-shadow: 
+    0 0 40px rgba(230, 57, 70, 0.8),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 0 15px rgba(230, 57, 70, 0.9);
+  transform: translateY(-2px);
+}
+
+.form-container button:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 0 20px rgba(230, 57, 70, 0.6),
+    inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Texto inferior */
+.form-container p {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #8d99ae;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  z-index: 3;
+}
+
+.form-container p a {
+  color: #e63946;
+  text-decoration: none;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(230, 57, 70, 0.5);
+  transition: all 0.3s ease;
+  letter-spacing: 2px;
+}
+
+.form-container p a:hover {
+  text-decoration: none;
+  text-shadow: 0 0 15px rgba(230, 57, 70, 0.9);
+  color: #ff4757;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .form-container {
+    padding: 2.5rem 2rem;
+    width: 95%;
+    border-width: 2px;
+  }
+
+  .form-container h2 {
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-container input[type="text"],
+  .form-container input[type="email"],
+  .form-container input[type="password"] {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-container button {
+    padding: 12px 0;
+    font-size: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .form-container p {
+    font-size: 0.85rem;
+    margin-top: 1.2rem;
+  }
+}
+
+/* Animación de entrada */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-container {
+  animation: fadeInUp 0.6s ease-out;
+}

@@ -1,0 +1,376 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: #0a0a0a;
+    color: #a8dadc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Efecto de scanlines estilo cámara de seguridad */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15) 0px,
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* Efecto de vignette oscuro */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+    pointer-events: none;
+    z-index: 998;
+}
+
+/* Contenedor del formulario */
+form {
+    background: linear-gradient(135deg, #16213e 0%, #0f1626 100%) !important;
+    padding: 40px;
+    border-radius: 20px;
+    border: 6px dashed #e63946 !important;
+    box-shadow: 
+        0 0 40px rgba(230, 57, 70, 0.5),
+        inset 0 0 50px rgba(0, 0, 0, 0.6) !important;
+    width: 100%;
+    max-width: 500px;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+}
+
+/* Ruido estático animado */
+form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events: none;
+    animation: static 0.5s infinite;
+    z-index: 1;
+}
+
+@keyframes static {
+    0% { opacity: 0.03; }
+    50% { opacity: 0.08; }
+    100% { opacity: 0.03; }
+}
+
+form:hover {
+    transform: translateY(-5px);
+    border-color: #e63946 !important;
+    box-shadow: 
+        0 0 60px rgba(230, 57, 70, 0.8),
+        inset 0 0 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Estilos para las etiquetas */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #e63946 !important;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 
+        0 0 10px rgba(230, 57, 70, 0.8),
+        2px 2px 4px rgba(0, 0, 0, 0.9) !important;
+    position: relative;
+    z-index: 2;
+}
+
+/* Estilos para campos de texto y número */
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border: 3px solid #2a2a3e;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+    background-color: #0f1626;
+    color: #a8dadc !important;
+    box-shadow: 
+        inset 0 0 15px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(230, 57, 70, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+    color: #8d99ae;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #e63946;
+    background-color: #16213e;
+    box-shadow: 
+        inset 0 0 15px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(230, 57, 70, 0.6);
+    color: #a8dadc !important;
+}
+
+/* Estilo para el campo de archivo */
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 3px dashed #e63946;
+    border-radius: 8px;
+    background-color: #0f1626;
+    color: #a8dadc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 12px;
+    box-shadow: 
+        inset 0 0 15px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(230, 57, 70, 0.3);
+    position: relative;
+    z-index: 2;
+}
+
+input[type="file"]:hover {
+    border-color: #e63946;
+    background-color: #16213e;
+    box-shadow: 
+        inset 0 0 15px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(230, 57, 70, 0.6);
+}
+
+input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, #e63946 0%, #c62f3a 100%);
+    color: #a8dadc;
+    border: 2px solid #2a2a3e;
+    padding: 8px 16px;
+    border-radius: 5px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-size: 11px;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(230, 57, 70, 0.5);
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: linear-gradient(135deg, #ff4757 0%, #e63946 100%);
+    box-shadow: 0 0 25px rgba(230, 57, 70, 0.8);
+    transform: scale(1.05);
+    text-shadow: 0 0 10px rgba(230, 57, 70, 0.9);
+}
+
+/* Estilo para el checkbox */
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.checkbox-container label {
+    margin-bottom: 0;
+    color: #a8dadc !important;
+    text-shadow: 
+        0 0 8px rgba(168, 218, 220, 0.6),
+        1px 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    appearance: none;
+    background-color: #0f1626;
+    border: 3px solid #2a2a3e;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 
+        inset 0 0 10px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(230, 57, 70, 0.2);
+}
+
+input[type="checkbox"]:hover {
+    border-color: #e63946;
+    box-shadow: 
+        inset 0 0 10px rgba(0, 0, 0, 0.5),
+        0 0 15px rgba(230, 57, 70, 0.5);
+}
+
+input[type="checkbox"]:checked {
+    background-color: #e63946;
+    border-color: #e63946;
+    box-shadow: 
+        inset 0 0 10px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(230, 57, 70, 0.8);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #a8dadc;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(168, 218, 220, 0.8);
+}
+
+/* Estilo para el botón de enviar */
+input[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #e63946 0%, #c62f3a 100%);
+    color: #a8dadc;
+    border: 3px solid #2a2a3e;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-family: 'Courier New', monospace;
+    box-shadow: 
+        0 0 30px rgba(230, 57, 70, 0.5),
+        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+    text-shadow: 
+        0 0 10px rgba(230, 57, 70, 0.9),
+        2px 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #ff4757 0%, #e63946 100%);
+    border-color: #e63946;
+    box-shadow: 
+        0 7px 30px rgba(230, 57, 70, 0.8),
+        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    text-shadow: 
+        0 0 15px rgba(230, 57, 70, 1),
+        2px 2px 6px rgba(0, 0, 0, 1);
+}
+
+input[type="submit"]:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 0 20px rgba(230, 57, 70, 0.6),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Animación de parpadeo para el botón */
+@keyframes submitFlicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        opacity: 0.8;
+    }
+}
+
+input[type="submit"]:hover {
+    animation: submitFlicker 2s infinite;
+}
+
+/* Estilos responsivos */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    form {
+        padding: 25px;
+        border-width: 4px;
+    }
+    
+    input[type="text"],
+    input[type="number"],
+    input[type="file"] {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    label {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+    }
+    
+    input[type="submit"] {
+        font-size: 14px;
+        letter-spacing: 2px;
+        padding: 12px;
+    }
+    
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    form {
+        padding: 20px;
+        border-width: 3px;
+    }
+    
+    label {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+    
+    input[type="submit"] {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+}
